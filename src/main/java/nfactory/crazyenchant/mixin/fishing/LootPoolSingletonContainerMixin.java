@@ -37,15 +37,16 @@ public abstract class LootPoolSingletonContainerMixin implements IHateContainer 
 
     @Inject(method = "expand", at = @At("HEAD"))
     private void captureEnchantmentLevel(LootContext lootContext, Consumer<LootPoolEntry> consumer, CallbackInfoReturnable<Boolean> cir) {
+        System.out.println("[CrazyEnchant] LootPoolSingletonContainer.expand called");
         try {
             ResourceLocation tableId = lootContext.getQueriedLootTableId();
-            if (!tableId.getPath().startsWith("gameplay/fishing")) {
-                LootContextHelper.setEnchantLevel(0);
-                return;
-            }
-
-            // TOOL (釣竿) から直接エンチャントレベルを取得
             ItemStack tool = lootContext.getParamOrNull(LootContextParams.TOOL);
+
+            System.out.println(
+                    "[CrazyEnchant] table=" + tableId
+                            + ", tool=" + tool
+            );
+
             if (tool != null) {
                 int level = EnchantmentHelper.getTagEnchantmentLevel(ModEnchantments.FISHHATER.get(), tool);
                 LootContextHelper.setEnchantLevel(level);

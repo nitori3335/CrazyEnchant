@@ -4,26 +4,22 @@ import com.mojang.logging.LogUtils;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import nfactory.crazyenchant.init.CEConfigRegister;
-import nfactory.crazyenchant.init.CERegistries;
-import nfactory.crazyenchant.init.ModEnchantments;
-import nfactory.crazyenchant.init.ModModifiers;
+import nfactory.crazyenchant.config.ModConfigRegistration;
+import nfactory.crazyenchant.handler.ModEventHandlers;
+import nfactory.crazyenchant.registry.ModRegistries;
 import org.slf4j.Logger;
 
-@SuppressWarnings("removal")
 @Mod(CrazyEnchant.MODID)
 public class CrazyEnchant {
     public static final String MODID = "crazyenchant";
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public CrazyEnchant() {
-
+        @SuppressWarnings("removal")
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
-        ModEnchantments.ENCHANTMENT.register(modEventBus);
-        ModModifiers.MODIFIERS.register(modEventBus);
-
-        CERegistries.init(modEventBus);
-        CEConfigRegister.register();
+        ModRegistries.init(modEventBus);
+        ModEventHandlers.register(modEventBus);
+        ModConfigRegistration.register();
     }
 }

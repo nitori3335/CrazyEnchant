@@ -1,4 +1,4 @@
-package nfactory.crazyenchant.init;
+package nfactory.crazyenchant.registry;
 
 import com.mojang.serialization.Codec;
 import net.minecraftforge.common.loot.IGlobalLootModifier;

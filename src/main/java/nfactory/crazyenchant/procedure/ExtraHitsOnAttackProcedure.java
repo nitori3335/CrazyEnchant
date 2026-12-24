@@ -7,7 +7,7 @@ import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import nfactory.crazyenchant.helper.DamageSourceHelper;
-import nfactory.crazyenchant.init.ModEnchantments;
+import nfactory.crazyenchant.registry.ModEnchantments;
 import nfactory.crazyenchant.util.CombatUtil;
 
 @Mod.EventBusSubscriber

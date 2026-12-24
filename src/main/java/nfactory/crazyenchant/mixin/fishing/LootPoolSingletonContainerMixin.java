@@ -9,7 +9,7 @@ import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import nfactory.crazyenchant.CrazyEnchant;
 import nfactory.crazyenchant.access.IHateContainer;
-import nfactory.crazyenchant.init.ModEnchantments;
+import nfactory.crazyenchant.registry.ModEnchantments;
 import nfactory.crazyenchant.helper.LootContextHelper;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;

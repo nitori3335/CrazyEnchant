@@ -1,11 +1,9 @@
-package nfactory.crazyenchant.init;
+package nfactory.crazyenchant.config;
 
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.config.ModConfig;
-import nfactory.crazyenchant.config.CrazyEnchantConfig;
 
-
-public class CEConfigRegister {
+public class ModConfigRegistration {
 
     @SuppressWarnings("removal")
     public static void register() {

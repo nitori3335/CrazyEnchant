@@ -1,4 +1,4 @@
-package nfactory.crazyenchant.init;
+package nfactory.crazyenchant.registry;
 
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraftforge.registries.DeferredRegister;

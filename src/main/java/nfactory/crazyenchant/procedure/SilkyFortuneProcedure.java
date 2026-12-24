@@ -7,7 +7,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import nfactory.crazyenchant.config.CrazyEnchantConfig;
 import nfactory.crazyenchant.data.context.SilkyFortuneContext;
 import nfactory.crazyenchant.helper.SilkyFortuneDropHelper;
-import nfactory.crazyenchant.init.ModEnchantments;
+import nfactory.crazyenchant.registry.ModEnchantments;
 
 public class SilkyFortuneProcedure {
 

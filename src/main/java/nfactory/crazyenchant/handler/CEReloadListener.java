@@ -2,7 +2,7 @@ package nfactory.crazyenchant.handler;
 
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
-import nfactory.crazyenchant.data.manager.FishingEnchantLevelLimit;
+import nfactory.crazyenchant.loot.FishingEnchantLevelLimit;
 import nfactory.crazyenchant.loot.SilkFortuneBlockFilter;
 import org.jetbrains.annotations.NotNull;
 

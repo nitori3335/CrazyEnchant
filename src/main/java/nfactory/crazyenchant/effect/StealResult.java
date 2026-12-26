@@ -1,6 +1,4 @@
-package nfactory.crazyenchant.data.result;
-
-import nfactory.crazyenchant.data.dto.StolenEffectData;
+package nfactory.crazyenchant.effect;
 
 import java.util.ArrayList;
 import java.util.List;

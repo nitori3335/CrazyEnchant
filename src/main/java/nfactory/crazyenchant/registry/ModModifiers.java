@@ -6,7 +6,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import nfactory.crazyenchant.CrazyEnchant;
-import nfactory.crazyenchant.data.loot.modifier.WitchHunterLootModifier;
+import nfactory.crazyenchant.loot.WitchHunterLootModifier;
 
 @SuppressWarnings("unused")
 public class ModModifiers {

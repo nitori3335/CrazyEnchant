@@ -5,16 +5,12 @@ import nfactory.crazyenchant.CrazyEnchant;
 import nfactory.crazyenchant.access.IHateContainer;
 import nfactory.crazyenchant.loot.FishHaterLootState;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(targets = "net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer$EntryBase")
 public abstract class EntryBaseMixin {
-
-    @Unique
-    private static final ThreadLocal<Integer> CURRENT_ENCHANT_LEVEL = ThreadLocal.withInitial(() -> 0);
 
     @Inject(method = "getWeight", at = @At("RETURN"), cancellable = true)
     private void adjustWeight(float luck, CallbackInfoReturnable<Integer> cir) {

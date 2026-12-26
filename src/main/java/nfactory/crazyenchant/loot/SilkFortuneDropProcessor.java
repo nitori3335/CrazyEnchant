@@ -27,6 +27,8 @@ public class SilkFortuneDropProcessor {
         int enchantLevel = tool.getEnchantmentLevel(ModEnchantments.SILKFORTUNE.get());
         if (enchantLevel <= 0) return false;
 
+        if (!SilkFortuneBlockFilter.canApply(state, level)) return false;
+
         boolean keepNBT = CrazyEnchantConfig.SilkFortune.keepNbtCache;
 
         ItemStack base = createBaseDrop(level, pos, state, tool, keepNBT);

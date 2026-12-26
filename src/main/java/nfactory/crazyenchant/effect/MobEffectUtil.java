@@ -2,7 +2,6 @@ package nfactory.crazyenchant.effect;
 
 import net.minecraft.world.effect.MobEffect;
 import net.minecraftforge.registries.ForgeRegistries;
-import nfactory.crazyenchant.data.dto.EffectFilterRule;
 
 public class MobEffectUtil {
 

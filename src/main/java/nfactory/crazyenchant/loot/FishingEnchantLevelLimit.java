@@ -1,4 +1,4 @@
-package nfactory.crazyenchant.data.manager;
+package nfactory.crazyenchant.loot;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;

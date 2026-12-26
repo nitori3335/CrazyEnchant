@@ -5,7 +5,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.registries.ForgeRegistries;
 import nfactory.crazyenchant.config.CrazyEnchantConfig;
-import nfactory.crazyenchant.data.dto.EffectFilterRule;
 
 import java.util.ArrayList;
 import java.util.List;

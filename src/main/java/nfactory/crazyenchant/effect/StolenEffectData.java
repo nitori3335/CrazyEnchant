@@ -1,4 +1,4 @@
-package nfactory.crazyenchant.data.dto;
+package nfactory.crazyenchant.effect;
 
 import net.minecraft.world.effect.MobEffect;
 

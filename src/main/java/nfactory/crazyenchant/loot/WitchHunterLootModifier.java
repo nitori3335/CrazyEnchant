@@ -1,4 +1,4 @@
-package nfactory.crazyenchant.data.loot.modifier;
+package nfactory.crazyenchant.loot;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

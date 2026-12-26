@@ -3,9 +3,6 @@ package nfactory.crazyenchant.effect;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import nfactory.crazyenchant.config.CrazyEnchantConfig;
-import nfactory.crazyenchant.data.dto.EffectFilterRule;
-import nfactory.crazyenchant.data.result.StealResult;
-import nfactory.crazyenchant.data.dto.StolenEffectData;
 
 import java.util.Collections;
 import java.util.List;

@@ -1,10 +1,9 @@
-package nfactory.crazyenchant.handler;
+package nfactory.crazyenchant.config;
 
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
 import nfactory.crazyenchant.CrazyEnchant;
-import nfactory.crazyenchant.config.CrazyEnchantConfig;
 
 @Mod.EventBusSubscriber(
         modid = CrazyEnchant.MODID,

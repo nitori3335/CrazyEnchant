@@ -10,7 +10,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import nfactory.crazyenchant.CrazyEnchant;
 import nfactory.crazyenchant.access.IHateContainer;
 import nfactory.crazyenchant.registry.ModEnchantments;
-import nfactory.crazyenchant.helper.LootContextHelper;
+import nfactory.crazyenchant.loot.FishHaterLootState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -49,13 +49,13 @@ public abstract class LootPoolSingletonContainerMixin implements IHateContainer 
 
             if (tool != null) {
                 int level = EnchantmentHelper.getTagEnchantmentLevel(ModEnchantments.FISHHATER.get(), tool);
-                LootContextHelper.setEnchantLevel(level);
+                FishHaterLootState.setEnchantLevel(level);
                 System.out.println("[CrazyEnchant] Captured enchant level from TOOL: " + level);
             } else {
-                LootContextHelper.setEnchantLevel(0);
+                FishHaterLootState.setEnchantLevel(0);
             }
         } catch (Exception e) {
-            LootContextHelper.setEnchantLevel(0);
+            FishHaterLootState.setEnchantLevel(0);
             CrazyEnchant.LOGGER.error("[CrazyEnchant] Error capturing enchantment level", e);
         }
     }

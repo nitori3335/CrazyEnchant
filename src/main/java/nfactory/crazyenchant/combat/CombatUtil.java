@@ -1,4 +1,4 @@
-package nfactory.crazyenchant.util;
+package nfactory.crazyenchant.combat;
 
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;

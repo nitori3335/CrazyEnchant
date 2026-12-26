@@ -1,4 +1,4 @@
-package nfactory.crazyenchant.procedure;
+package nfactory.crazyenchant.handler;
 
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -6,12 +6,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import nfactory.crazyenchant.helper.DamageSourceHelper;
+import nfactory.crazyenchant.combat.DamageSourceFactory;
 import nfactory.crazyenchant.registry.ModEnchantments;
-import nfactory.crazyenchant.util.CombatUtil;
+import nfactory.crazyenchant.combat.CombatUtil;
 
 @Mod.EventBusSubscriber
-public class ExtraHitsOnAttackProcedure {
+public class ExtraHitsOnAttackHandler {
 
     private static final String EXTRA_HIT_MSG_ID = "extra_hit";  // 共通のMsgId
 
@@ -36,7 +36,7 @@ public class ExtraHitsOnAttackProcedure {
         for (int i = 0; i < extraHits; i++) {
             target.invulnerableTime = 0;
 
-            DamageSource extra = DamageSourceHelper.extraHit(attacker);
+            DamageSource extra = DamageSourceFactory.extraHit(attacker);
             target.hurt(extra, baseDamage);
         }
     }

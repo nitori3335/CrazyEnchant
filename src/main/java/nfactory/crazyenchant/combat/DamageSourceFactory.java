@@ -1,4 +1,4 @@
-package nfactory.crazyenchant.helper;
+package nfactory.crazyenchant.combat;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.damagesource.DamageSource;
@@ -6,9 +6,9 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.NotNull;
 
-public class DamageSourceHelper {
+public class DamageSourceFactory {
 
-    private DamageSourceHelper() {}
+    private DamageSourceFactory() {}
 
     public static final String EXTRA_HIT_MSG_ID = "extra_hit";
 

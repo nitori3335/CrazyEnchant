@@ -1,4 +1,4 @@
-package nfactory.crazyenchant.util;
+package nfactory.crazyenchant.effect;
 
 import net.minecraft.world.effect.MobEffect;
 import net.minecraftforge.registries.ForgeRegistries;

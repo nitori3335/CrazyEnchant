@@ -3,7 +3,7 @@ package nfactory.crazyenchant.mixin.fishing;
 import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
 import nfactory.crazyenchant.CrazyEnchant;
 import nfactory.crazyenchant.access.IHateContainer;
-import nfactory.crazyenchant.helper.LootContextHelper;
+import nfactory.crazyenchant.loot.FishHaterLootState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -18,7 +18,7 @@ public abstract class EntryBaseMixin {
 
     @Inject(method = "getWeight", at = @At("RETURN"), cancellable = true)
     private void adjustWeight(float luck, CallbackInfoReturnable<Integer> cir) {
-        if (LootContextHelper.getEnchantLevel() <= 0) return;
+        if (FishHaterLootState.getEnchantLevel() <= 0) return;
 
         int base = cir.getReturnValue();
 
@@ -32,7 +32,7 @@ public abstract class EntryBaseMixin {
             }
 
             int hate = ((IHateContainer) container).crazyenchant$getHate();
-            int level = LootContextHelper.getEnchantLevel();
+            int level = FishHaterLootState.getEnchantLevel();
 
             int hateWeight = 100 + hate * level;
 

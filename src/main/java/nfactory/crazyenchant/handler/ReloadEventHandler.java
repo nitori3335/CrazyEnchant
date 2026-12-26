@@ -10,7 +10,7 @@ public class ReloadEventHandler {
 
     @SubscribeEvent
     public static void onAddReloadListener(AddReloadListenerEvent event) {
-        event.addListener(new CEReloadLister());
+        event.addListener(new CEReloadListener());
         CrazyEnchant.LOGGER.info("CEReloadListener registered");
     }
 }

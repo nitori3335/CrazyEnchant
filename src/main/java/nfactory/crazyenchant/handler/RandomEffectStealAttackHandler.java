@@ -1,4 +1,4 @@
-package nfactory.crazyenchant.procedure;
+package nfactory.crazyenchant.handler;
 
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -12,23 +12,23 @@ import nfactory.crazyenchant.config.CrazyEnchantConfig;
 import nfactory.crazyenchant.data.dto.EffectFilterRule;
 import nfactory.crazyenchant.data.dto.StolenEffectData;
 import nfactory.crazyenchant.data.result.StealResult;
-import nfactory.crazyenchant.helper.DamageSourceHelper;
-import nfactory.crazyenchant.helper.StealEffectHelper;
+import nfactory.crazyenchant.combat.DamageSourceFactory;
+import nfactory.crazyenchant.effect.StealEffectProcessor;
 import nfactory.crazyenchant.registry.ModEnchantments;
-import nfactory.crazyenchant.util.CombatUtil;
+import nfactory.crazyenchant.combat.CombatUtil;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Mod.EventBusSubscriber(modid = CrazyEnchant.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
-public class RandomEffectStealAttackProcedure {
+public class RandomEffectStealAttackHandler {
 
     @SubscribeEvent
     public static void onLivingDamage(LivingDamageEvent event) {
         LivingEntity attacker = CombatUtil.getDirectMeleeAttacker(event.getSource(), event.getEntity().level());
         if (attacker == null) return;
 
-        if (DamageSourceHelper.EXTRA_HIT_MSG_ID.equals(event.getSource().getMsgId())) return;
+        if (DamageSourceFactory.EXTRA_HIT_MSG_ID.equals(event.getSource().getMsgId())) return;
 
         LivingEntity victim = event.getEntity();
 
@@ -55,7 +55,7 @@ public class RandomEffectStealAttackProcedure {
                 CrazyEnchantConfig.StealEffect.stealBlacklistCache
         );
 
-        StealResult result = StealEffectHelper.process(attackerEffect, victimEffect, enchantLevel, filterRule);
+        StealResult result = StealEffectProcessor.process(attackerEffect, victimEffect, enchantLevel, filterRule);
 
         if (!result.isAnyStolen())  return;
 

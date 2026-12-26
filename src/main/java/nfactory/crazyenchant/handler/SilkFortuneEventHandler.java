@@ -10,10 +10,10 @@ import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import nfactory.crazyenchant.CrazyEnchant;
-import nfactory.crazyenchant.procedure.SilkyFortuneProcedure;
+import nfactory.crazyenchant.loot.SilkFortuneDropProcessor;
 
 @Mod.EventBusSubscriber(modid = CrazyEnchant.MODID)
-public class SilkyFortuneEventHandler {
+public class SilkFortuneEventHandler {
 
     @SubscribeEvent
     public static void onBlockBreak(BlockEvent.BreakEvent event) {
@@ -31,7 +31,7 @@ public class SilkyFortuneEventHandler {
         BlockPos pos =event.getPos();
         BlockState state = event.getState();
 
-        boolean handled = SilkyFortuneProcedure.execute(serverLevel, pos, state, tool);
+        boolean handled = SilkFortuneDropProcessor.apply(serverLevel, pos, state, tool);
 
         if (handled) {
             event.setCanceled(true);

@@ -1,6 +1,6 @@
-package nfactory.crazyenchant.helper;
+package nfactory.crazyenchant.loot;
 
-public class LootContextHelper {
+public class FishHaterLootState {
     public static final ThreadLocal<Integer> CURRENT_ENCHANT_LEVEL = ThreadLocal.withInitial(() -> 0);
 
     public static void setEnchantLevel(int level) {

@@ -1,4 +1,4 @@
-package nfactory.crazyenchant.helper;
+package nfactory.crazyenchant.loot;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -11,31 +11,38 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import nfactory.crazyenchant.config.CrazyEnchantConfig;
+import nfactory.crazyenchant.registry.ModEnchantments;
 
 import java.util.List;
 
-public class SilkyFortuneDropHelper {
+public class SilkFortuneDropProcessor {
 
-    public static void spawnSilkyDrop(
-            ServerLevel level, BlockPos pos, BlockState state, ItemStack tool, int fortuneLevel, boolean keepNBT
+    public static boolean apply(
+            ServerLevel level,
+            BlockPos pos,
+            BlockState state,
+            ItemStack tool
     ) {
+        int enchantLevel = tool.getEnchantmentLevel(ModEnchantments.SILKFORTUNE.get());
+        if (enchantLevel <= 0) return false;
+
+        boolean keepNBT = CrazyEnchantConfig.SilkFortune.keepNbtCache;
+
         ItemStack base = createBaseDrop(level, pos, state, tool, keepNBT);
-
-        int bonus = level.random.nextInt(fortuneLevel + 2);
-        int count = 1 + bonus;
-
-        base.setCount(count);
+        int bonus = level.random.nextInt(enchantLevel + 2);
+        base.setCount(1 + bonus);
 
         level.addFreshEntity(new ItemEntity(
-                level,
-                pos.getX() + 0.5,
-                pos.getY() + 0.5,
-                pos.getZ() + 0.5,
-                base
+                level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, base
         ));
+
+        return true;
     }
 
-    private static ItemStack createBaseDrop(ServerLevel level, BlockPos pos, BlockState state, ItemStack tool, boolean keepNBT) {
+    private static ItemStack createBaseDrop(
+            ServerLevel level, BlockPos pos, BlockState state, ItemStack tool, boolean keepNBT
+    ) {
         ItemStack normal = getVanillaDrop(level, pos, state, tool);
         ItemStack clone = state.getCloneItemStack(
                 new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false),
@@ -46,14 +53,14 @@ public class SilkyFortuneDropHelper {
             return applyNBTIfNeeded(level, pos, state, clone, keepNBT);
         }
 
-        if (!ItemStack.isSameItemSameTags(normal, clone)) {
-            return normal.copy();
-        }
+        if (!ItemStack.isSameItemSameTags(normal, clone)) return normal.copy();
 
         return applyNBTIfNeeded(level, pos, state, clone, keepNBT);
     }
 
-    private static ItemStack getVanillaDrop(ServerLevel level, BlockPos pos, BlockState state, ItemStack tool) {
+    private static ItemStack getVanillaDrop(
+            ServerLevel level, BlockPos pos, BlockState state, ItemStack tool
+    ) {
         LootParams.Builder builder = new LootParams.Builder(level)
                 .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
                 .withParameter(LootContextParams.BLOCK_STATE, state)
@@ -66,19 +73,19 @@ public class SilkyFortuneDropHelper {
         return drops.get(0).copy();
     }
 
-    private static ItemStack applyNBTIfNeeded(ServerLevel level, BlockPos pos, BlockState state, ItemStack stack, boolean keepNBT) {
-        if (!keepNBT) return stack;
-
+    private static ItemStack applyNBTIfNeeded(
+            ServerLevel level, BlockPos pos, BlockState state, ItemStack stack, boolean keepNBT
+    ) {
+        if (!keepNBT) return ItemStack.EMPTY;
         if (!state.hasBlockEntity()) return stack;
 
-        BlockEntity be = level.getBlockEntity(pos);
-        if (be == null) return stack;
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (blockEntity == null) return stack;
 
         try {
-            be.saveToItem(stack);
+            blockEntity.saveToItem(stack);
         } catch (Exception ignored) {}
 
         return stack;
     }
-
 }

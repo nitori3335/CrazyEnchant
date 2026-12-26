@@ -1,4 +1,4 @@
-package nfactory.crazyenchant.procedure;
+package nfactory.crazyenchant.handler;
 
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -12,7 +12,7 @@ import net.minecraftforge.fml.common.Mod;
 import nfactory.crazyenchant.registry.ModEnchantments;
 
 @Mod.EventBusSubscriber(value = Dist.CLIENT)
-public class CreativeFlightAccelerationProcedure {
+public class CreativeFlightAccelerationHandler {
 
     private static final float DEFAULT_SPEED = 0.05F;
     private static boolean boosted = false;

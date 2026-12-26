@@ -1,4 +1,4 @@
-package nfactory.crazyenchant.helper;
+package nfactory.crazyenchant.effect;
 
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -6,7 +6,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.registries.ForgeRegistries;
 import nfactory.crazyenchant.config.CrazyEnchantConfig;
 import nfactory.crazyenchant.data.dto.EffectFilterRule;
-import nfactory.crazyenchant.util.MobEffectUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,8 +13,7 @@ import java.util.Random;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-@SuppressWarnings("removal")
-public class RandomPotionHelper {
+public class RandomEffectApplier {
 
     private static final Random RANDOM = new Random();
 

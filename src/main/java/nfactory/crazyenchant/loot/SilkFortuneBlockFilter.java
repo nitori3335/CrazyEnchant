@@ -1,4 +1,4 @@
-package nfactory.crazyenchant.data.context;
+package nfactory.crazyenchant.loot;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -11,7 +11,7 @@ import nfactory.crazyenchant.CrazyEnchant;
 import nfactory.crazyenchant.config.CrazyEnchantConfig;
 import org.jetbrains.annotations.Nullable;
 
-public class SilkyFortuneContext {
+public class SilkFortuneBlockFilter {
 
     public static TagKey<Block> WHITELIST_TAG = null;
     public static TagKey<Block> BLACKLIST_TAG = null;

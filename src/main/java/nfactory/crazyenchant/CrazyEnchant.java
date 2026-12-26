@@ -5,7 +5,6 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import nfactory.crazyenchant.config.ModConfigRegistration;
-import nfactory.crazyenchant.handler.ModEventHandlers;
 import nfactory.crazyenchant.registry.ModRegistries;
 import org.slf4j.Logger;
 
@@ -19,7 +18,6 @@ public class CrazyEnchant {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
         ModRegistries.init(modEventBus);
-        ModEventHandlers.register(modEventBus);
         ModConfigRegistration.register();
     }
 }

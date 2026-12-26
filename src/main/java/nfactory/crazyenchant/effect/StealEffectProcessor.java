@@ -1,4 +1,4 @@
-package nfactory.crazyenchant.helper;
+package nfactory.crazyenchant.effect;
 
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -6,7 +6,6 @@ import nfactory.crazyenchant.config.CrazyEnchantConfig;
 import nfactory.crazyenchant.data.dto.EffectFilterRule;
 import nfactory.crazyenchant.data.result.StealResult;
 import nfactory.crazyenchant.data.dto.StolenEffectData;
-import nfactory.crazyenchant.util.MobEffectUtil;
 
 import java.util.Collections;
 import java.util.List;
@@ -14,7 +13,7 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-public class StealEffectHelper {
+public class StealEffectProcessor {
 
     public static StealResult process(
             List<MobEffectInstance> attackerEffectList, List<MobEffectInstance> victimEffectList,
